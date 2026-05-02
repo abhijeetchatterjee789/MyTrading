@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: stocksense-india
+    env: node
+    region: singapore   # Closest to India for low latency
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: UPSTOX_API_KEY
+        sync: false       # You enter this manually in Render dashboard
+      - key: UPSTOX_API_SECRET
+        sync: false       # You enter this manually in Render dashboard
+      - key: REDIRECT_URI
+        sync: false       # Set to your Render URL: https://stocksense-india.onrender.com/auth/callback
+      - key: PORT
+        value: 3000
